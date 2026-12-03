@@ -25,11 +25,13 @@ const META = {
 };
 
 const INTRO = {
+  // the page's number — Home is 01, then the menu in order
+  num: "03",
   heading: "The Work",
-  lede: "Records mixed and tracked at Shimmer Down Studios. Listen to the work, then watch a session.",
+  lede: "Records made here.",
 };
 
-const MIXING = [
+export const MIXING = [
   { title: "Mind Your Business", artist: "Pax Nicholas", meta: "Single · 2025", art: "/images/art/pax-nicholas-mind-your-business.jpg", audio: "/audio/pax-nicholas-mind-your-business.mp3" },
   { title: "Resonate", artist: "Beau Reve", meta: "EP · 2025", art: "/images/art/beau-reve-feels-like-diving.png", audio: "/audio/beau-reve-resonate.mp3" },
   { title: "Disco Salvaje", artist: "Los Baby Jaguars", meta: "LP · 2026", art: "/images/art/los-baby-jaguars-disco-salvaje.jpg", audio: "/audio/los-baby-jaguars-disco-salvaje.mp3" },
@@ -37,7 +39,7 @@ const MIXING = [
   { title: "Whatever", artist: "Thom and the Wolves", meta: "EP · 2025", art: "/images/art/thom-and-the-wolves.png", audio: "/audio/thom-and-the-wolves-whatever.mp3" },
 ];
 
-const TRACKING = [
+export const TRACKING = [
   { title: "El Ritmo Campeón", artist: "Los Baby Jaguars", meta: "Single · 2023", art: "/images/art/los-baby-jaguars-el-ritmo-campeon.jpg", audio: "/audio/los-baby-jaguars-el-ritmo-campeon.mp3" },
   { title: "Across the Burning Skies", artist: "Thom and the Wolves", meta: "EP · 2025", art: "/images/art/thom-and-the-wolves.png", audio: "/audio/thom-and-the-wolves-across-the-burning-skies.mp3" },
   { title: "Aufschwung", artist: "Deltawelle", meta: "EP · 2025", art: "/images/art/deltawelle-aufschwung.jpg", audio: "/audio/deltawelle-aufschwung.mp3" },
@@ -47,23 +49,21 @@ const TRACKING = [
 
 // Each side of the work gets a polaroid of the room it happens in.
 const TRACKING_BLOCK = {
-  num: "01",
   label: "Tracking",
   records: TRACKING,
   photo: {
     src: "/images/gallery/studio-control-wide.jpg",
     alt: "A drum kit miked up in the live room",
-    caption: "Cut here · the live room",
+    caption: "Tracked and recorded in the live room",
   },
 };
 const MIXING_BLOCK = {
-  num: "02",
   label: "Mixing",
   records: MIXING,
   photo: {
     src: "/images/mixing studio/Mixing Room Hero.png",
     alt: "The mixing room",
-    caption: "Mixed here · the control room",
+    caption: "Mixed in the mixing room... duh.",
   },
 };
 
@@ -126,7 +126,10 @@ export default function Work() {
 
         <section className={s.intro}>
           <div className="shell">
-            <h1 className={s.pageHead}>{INTRO.heading}</h1>
+            <div className="numHead">
+              <span className="num">{INTRO.num}</span>
+              <h1>{INTRO.heading}</h1>
+            </div>
             <p className={s.lede}>{INTRO.lede}</p>
           </div>
         </section>
@@ -135,7 +138,6 @@ export default function Work() {
           <SunRings className={s.ringsRight} ramp={THEME_RINGS} bg="var(--block-bg)" />
           <div className="shell">
             <div className="numHead">
-              <span className="num">{TRACKING_BLOCK.num}</span>
               <h2 id="work-tracking">{TRACKING_BLOCK.label}</h2>
             </div>
             <div className={s.cols}>
@@ -154,7 +156,6 @@ export default function Work() {
           <div className="shell">
             <div className={`${s.cols} ${s.colsFlip}`}>
               <div className={`numHead ${s.flipHead}`}>
-                <span className="num">{MIXING_BLOCK.num}</span>
                 <h2 id="work-mixing">{MIXING_BLOCK.label}</h2>
               </div>
               <div className={s.flipPhoto}>

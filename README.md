@@ -24,7 +24,9 @@ pages/
   live-sessions.js    the three films, and why the room works this way
   store.js            the shop frame
   contact.js          the big mailto
-  faq.js              booking, room, shop questions
+  faq.js              the client's FAQ, by section (also feeds /llm)
+  llm.js              /llm, the studio's facts on one page for AI answer engines
+  llms.txt.js         /llms.txt, the same as Markdown (nothing to edit in it)
   impressum.js        § 5 DDG + privacy
   404.js              the "page not found" page
   sitemap.xml.js      /sitemap.xml — ADD NEW PAGES TO ITS PATHS LIST
@@ -43,6 +45,7 @@ lib/
   dashboard.js        the only thing that talks to lasaguasproductions.com
   catalogue.js        the shop's products, for the API route and getStaticProps
   site.js             the public origin + site name (canonicals, sitemap, schema)
+  inlineLinks.js      [text](/path) and email links inside plain copy strings
   categories.js       splits one flat store into category tabs
 ```
 

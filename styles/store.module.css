@@ -28,16 +28,10 @@
   position: relative;
 }
 
-/* The one place the mockup doesn't use Helvetica Neue: its title is Jost 500
-   (titleFont), which the site already loads. --font-jost rather than the name
-   "Jost": the font is self-hosted through next/font now, which registers it
-   under a hashed name — pages/_app.js defines --font-jost to point at it. */
-.title {
-  margin: 0 0 clamp(2rem, 4vw, 3rem);
-  font-family: var(--font-jost);
-  font-weight: 500;
-  font-size: clamp(2.6rem, 7vw, 100px);
-  letter-spacing: -0.02em;
-  line-height: 0.9;
-  text-transform: uppercase;
+/* The page's title is the shared numbered heading (components.css →
+   .numHead), the same as every page's. The mockup set this one in Jost 500
+   on its own; it now matches the rest of the site. This only spaces it off
+   the shop below. */
+.head {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
 }

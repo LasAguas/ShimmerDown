@@ -23,7 +23,7 @@ import { preorderState } from "../lib/preorder";
 export default function RecordShelf({
   heading,
   cta,
-  href = "/store",
+  href = "/shop",
   limit = 3,
   className = "",
   initial = [],

@@ -52,13 +52,13 @@ const LINKS = [
   },
   {
     label: "Store · merch",
-    href: "/store",
+    href: "/shop",
     trackType: "merch",
     trackCategory: "merch",
   },
   {
     label: "Book a session",
-    href: "/contact",
+    href: "/vibe",
     trackType: "other",
     trackCategory: "booking",
   },

@@ -22,11 +22,11 @@ import CartButton from "./CartButton";
 // per-field .bands overrides) — Work carries none, so it falls through to
 // the default golden hour, the site's base colour.
 const LINKS = [
-  { href: "/work", label: "Work" },
   { href: "/studio", label: "Studio", field: "studio" },
+  { href: "/work", label: "Work" },
   { href: "/live-sessions", label: "Media", field: "sessions" },
-  { href: "/contact", label: "Contact", field: "contact" },
-  { href: "/store", label: "Store", field: "store" },
+  { href: "/vibe", label: "Vibe", field: "vibe" },
+  { href: "/shop", label: "Shop", field: "shop" },
 ];
 
 export default function SiteNav({ overHero = false, tone }) {

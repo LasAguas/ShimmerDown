@@ -17,6 +17,16 @@ const nextConfig = {
       { protocol: "https", hostname: "*.supabase.co" },
     ],
   },
+  // Pages that have moved. The old addresses are still in bookmarks, search
+  // results and anything shared before the rename, so they forward (permanently,
+  // with any ?query carried over) rather than 404. /store also catches a buyer
+  // coming back from a checkout that was opened before the move.
+  async redirects() {
+    return [
+      { source: "/contact", destination: "/vibe", permanent: true },
+      { source: "/store", destination: "/shop", permanent: true },
+    ];
+  },
 };
 
 module.exports = nextConfig;

@@ -4,7 +4,7 @@
 // count badge that only appears once something's in it; click it and a
 // dropdown shows the same itemised list, subtotal and checkout button the
 // old in-page basket used to. It reads from lib/cartContext.js, so it works
-// — and stays in sync — on every page, not only /store.
+// — and stays in sync — on every page, not only /shop.
 //
 // The dropdown is portalled straight to <body>, not nested under the button.
 // .navInner (the nav pill) has its own backdrop-filter for the smoked-glass
@@ -78,7 +78,7 @@ export default function CartButton() {
   }, [open]);
 
   const count = cart.reduce((sum, l) => sum + l.qty, 0);
-  const onStorePage = router.pathname === "/store";
+  const onStorePage = router.pathname === "/shop";
 
   const toggle = () => {
     if (!open) place();

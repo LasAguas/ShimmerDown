@@ -22,8 +22,8 @@ const LINKS = [
   { href: "/work", label: "Work" },
   { href: "/studio", label: "Studio" },
   { href: "/live-sessions", label: "Live Sessions" },
-  { href: "/contact", label: "Contact" },
-  { href: "/store", label: "Store" },
+  { href: "/vibe", label: "Contact" },
+  { href: "/shop", label: "Store" },
 ];
 
 export default function SiteNavLogo({ overHero = false }) {

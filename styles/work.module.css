@@ -7,9 +7,15 @@
 
    Knobs, each with the mockup's saved value. Change them here: */
 .page {
+  /* How big everything under the page title sits: the section heads, the
+     polaroids, the record rows, the way out and the space between them.
+     1 = the site's standard scale; 0.9 = the mockup's own. The client found 1
+     a little big, then asked for another 5% off 0.9. The page title itself
+     stays the same size as every other page's. */
+  --work-scale: 0.85;
   --band-top: 92px; /* topBandHeight */
   --film: sepia(0.28) saturate(1.25) contrast(1.06); /* filmGrade "70s film" */
-  --ring-size: min(560px, 62vw); /* ringSize 100% */
+  --ring-size: calc(min(560px, 62vw) * var(--work-scale)); /* ringSize 100% */
   --ring-op-top: 0.22; /* topRingOpacity 22% */
   --ring-op: 0.14; /* ringOpacity 14% */
   --section-bg: #f0e7d7; /* sectionBackground */
@@ -27,15 +33,8 @@
 .intro {
   padding: clamp(1.75rem, 4vw, 3rem) 0 clamp(1.5rem, 3vw, 2.25rem);
 }
-.pageHead {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(2.6rem, 8vw, 104px);
-  letter-spacing: -0.02em;
-  line-height: 0.92;
-  text-transform: uppercase;
-}
+/* the page's title is the shared numbered heading (components.css →
+   .numHead), the same as every page's, so it has no style of its own here */
 .lede {
   margin: clamp(1rem, 2vw, 1.4rem) 0 0;
   max-width: 46ch;
@@ -48,7 +47,12 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(2rem, 5vw, 3.75rem);
+  padding-block: calc(clamp(2rem, 5vw, 3.75rem) * var(--work-scale));
+}
+/* "Tracking" and "Mixing": the shared numbered head (components.css →
+   .numHead), scaled down with the rest of the page */
+.block :global(.numHead) h2 {
+  font-size: calc(clamp(1.9rem, 6vw, 78px) * var(--work-scale));
 }
 .tracking {
   --block-bg: var(--section-bg);
@@ -85,9 +89,14 @@
 .cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3vw, 2rem);
+  gap: calc(clamp(1.25rem, 3vw, 2rem) * var(--work-scale));
   align-items: start;
-  margin-top: clamp(1.1rem, 2.5vw, 1.75rem);
+  margin-top: calc(clamp(1.1rem, 2.5vw, 1.75rem) * var(--work-scale));
+}
+/* the polaroid takes the scale's share of its column rather than filling it,
+   starting from the column's left edge so it stays under its heading */
+.cols :global(.polaroid) {
+  width: calc(100% * var(--work-scale));
 }
 .colsFlip {
   margin-top: 0;
@@ -131,22 +140,23 @@
   min-width: 0;
 }
 .row {
+  --art: calc(57px * var(--work-scale)); /* the sleeve, and the play button over it */
   display: grid;
-  grid-template-columns: 57px minmax(0, 1fr) auto;
+  grid-template-columns: var(--art) minmax(0, 1fr) auto;
   grid-template-areas:
     "art info time"
     "art scrub time";
-  column-gap: clamp(0.9rem, 2vw, 1.4rem);
+  column-gap: calc(clamp(0.9rem, 2vw, 1.4rem) * var(--work-scale));
   row-gap: 0.45rem;
   align-items: center;
-  padding: 12px 0;
+  padding: calc(12px * var(--work-scale)) 0;
   border-top: 1px solid var(--rule-ink);
 }
 .art {
   grid-area: art;
   position: relative;
-  width: 57px;
-  height: 57px;
+  width: var(--art);
+  height: var(--art);
   background: var(--paper-3);
   box-shadow: 0 1px 4px rgba(25, 25, 25, 0.14);
   overflow: hidden;
@@ -163,14 +173,15 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 18px;
+  font-size: calc(18px * var(--work-scale));
   letter-spacing: -0.01em;
   line-height: 1.15;
 }
 .meta {
   margin: 3px 0 0;
   font-family: var(--font-display);
-  font-size: 10.5px;
+  /* never under 10px — it's small, tracked capitals */
+  font-size: max(10px, calc(10.5px * var(--work-scale)));
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -183,12 +194,12 @@
 .row :global(.apBtn) {
   grid-area: art;
   z-index: 1;
-  width: 57px;
-  height: 57px;
+  width: var(--art);
+  height: var(--art);
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #faf0e6;
+  color: #f0e7d7;
   filter: drop-shadow(0 1px 5px rgba(28, 23, 20, 0.45));
 }
 .row :global(.apBtn):hover:enabled,
@@ -225,13 +236,14 @@
 /* ---- the way out -------------------------------------------------------- */
 .outro {
   background: var(--paper);
-  padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+  padding: calc(clamp(2rem, 5vw, 3.5rem) * var(--work-scale)) 0
+    calc(clamp(2.5rem, 6vw, 4.5rem) * var(--work-scale));
 }
 .outroHead {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(1.9rem, 6vw, 78px);
+  font-size: calc(clamp(1.9rem, 6vw, 78px) * var(--work-scale));
   letter-spacing: -0.02em;
   line-height: 1;
   text-transform: uppercase;

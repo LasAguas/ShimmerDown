@@ -4,14 +4,15 @@
 //   /links       noindex (link-in-bio, duplicates the nav)
 //   /impressum   legally required but not something to promote; it's linked
 //                from every footer, so crawlers find it anyway
-//   /faq         noindex until the answers are real, not invented (item 25)
 //   /preview-logo, /api/*   not pages anyone should land on
+//   /llms.txt    not a page; answer engines look for it at that address
+//                by convention, and /llm links to it
 //
 // No <lastmod>: nothing here knows when a page last changed, and a wrong date
 // teaches Google to ignore the field.
 import { SITE_ORIGIN } from "../lib/site";
 
-const PATHS = ["/", "/work", "/studio", "/live-sessions", "/store", "/contact"];
+const PATHS = ["/", "/work", "/studio", "/live-sessions", "/vibe", "/shop", "/faq", "/llm"];
 
 export async function getServerSideProps({ res }) {
   const urls = PATHS.map(

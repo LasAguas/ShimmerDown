@@ -27,14 +27,14 @@ const META = {
 };
 
 const INTRO = {
-  num: "03",
+  num: "04",
   heading: "The Media",
 };
 
 // `uploaded` (the YouTube upload date) and `duration` (ISO 8601) are for the
 // VideoObject markup below — search engines only, never shown on the page.
 // Copy both from the video's YouTube page when you add a film.
-const FILMS = [
+export const FILMS = [
   {
     url: "https://www.youtube.com/watch?v=rWM3Y1eG_WI",
     title: "Heavy Weather",
@@ -190,7 +190,7 @@ export default function LiveSessions() {
                     {ARCHIVE.label} →
                   </a>
                   <Link
-                    href="/contact"
+                    href="/vibe"
                     className={s.book}
                     data-track-type="other"
                     data-track-label={BOOK.cta}

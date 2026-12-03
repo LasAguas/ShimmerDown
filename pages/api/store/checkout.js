@@ -42,7 +42,7 @@ export default async function handler(req, res) {
       items: clean,
       email: email ? String(email).trim().slice(0, 254) : undefined,
       newsletterOptIn: Boolean(newsletterOptIn),
-      returnUrl: `${siteOrigin(req)}/store`,
+      returnUrl: `${siteOrigin(req)}/shop`,
     },
     timeoutMs: 12000,
   });

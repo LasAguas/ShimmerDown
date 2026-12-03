@@ -82,7 +82,7 @@ export default function PreviewLogo() {
         tagline={HERO.tagline}
         slides={HERO.slides}
       >
-        <Link href="/contact" className="cta onDark">
+        <Link href="/vibe" className="cta onDark">
           Book the room
           <span className="arrow" aria-hidden="true">
             →

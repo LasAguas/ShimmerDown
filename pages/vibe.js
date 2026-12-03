@@ -36,20 +36,20 @@ const INTRO = {
   // The one line of plain description on the page — what and where the studio
   // is, and how to book. No street address here or anywhere public yet —
   // see TODO.md item 5.
-  lede:
-    "Shimmer Down Studios is a recording and mixing studio in Berlin. To book the live room, the mix room or a filmed live session, email us your dates, line-up and a link to your music.",
+  //lede:
+    //"Shimmer Down Studios is a recording and mixing studio in Berlin. To book the live room, the mix room or a filmed live session, email us your dates, line-up and a link to your music.",
 };
 
 // The client's own wording, from the mockup. Its credit line there reads
 // "Artist name · session 2026" — a placeholder — so there isn't one here.
 const QUOTE =
-  "We are a human focused music making organisation, good vibes and quality products of original art are the goals.";
+  "We are a human focused music making organization. We like people and the art they contribute to this existence. Quality original products of human creation and identity are the goal.";
 
 export default function Contact() {
   return (
     <Layout
       {...META}
-      path="/contact"
+      path="/vibe"
       field="none"
       theme="dusk"
       overHero

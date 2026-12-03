@@ -56,9 +56,9 @@ no rate and no hours to a visitor. The studio's street address
 *are* already used in the invisible JSON-LD on `/` (`pages/index.js` →
 `SCHEMA`) for Google — but that's markup, not something a visitor sees.
 
-Relevant once you have the real numbers: `pages/faq.js` (the day-rate
-answer), the `SCHEMA.openingHours` gap noted in item 28, and wherever you'd
-like the address to actually appear on the page (it doesn't today).
+Day rate, hours and address are now on `/faq` and `/llm` (from the client's
+FAQ document, item 25). Still open: the `SCHEMA.openingHours` gap noted in
+item 28, and whether the address should appear on the main pages too.
 
 ## 6. **[DONE]** Real social URLs
 
@@ -215,19 +215,34 @@ block appear on all six pages, so they sit at the top of
 `components/SiteNav.js` and `components/SiteFooter.js` instead. Flagging it in
 case you'd rather they were somewhere else.
 
-## 25. **[CONTENT]** FAQ answers are placeholder
+## 25. **[DONE]** FAQ answers are the client's own
 
-`pages/faq.js` → `FAQS`. Six invented questions with best-guess answers, added
-because the site now links to `/faq` from the Contact page. All six need a
-pass from the client — especially "What's included in the day rate?", which
-currently repeats the same invented rate structure as the footer and Contact
-page (see item 5), and "How does shipping work in the store?", which describes
-Stripe's own flow generically rather than anything specific to this shop.
+`pages/faq.js` → `FAQ_SECTIONS` now holds the client's FAQ document
+(December 2026), grouped into its seven sections and lightly copy-edited. The
+page is indexable again, in the sitemap, and carries FAQPage structured data
+built from the same list. The same list feeds `/llm` and `/llms.txt`.
 
-The page isn't in the main nav on purpose — it's linked from Contact and the
-footer, as a reference for someone who's already decided to write in. Its
-closing "Get in touch" link is a `mailto:` to the studio address (not a link
-to `/contact`, which has no email on it).
+Gaps the document left, worth a line from the client when convenient (the
+unanswered half of each question was trimmed rather than guessed):
+- Weekend bookings (the hours question; the doc's 3b was blank).
+- Smoking at the studio (the facilities question).
+- Shipping costs per region (Germany / EU / UK / US / rest of world) and
+  order tracking.
+- "How do I book a session? … get in touch here": "here" had no link, so the
+  answer points at the studio email.
+
+The cookie answer also says what "Accept" does (return visits, scroll depth,
+the Meta Pixel), to match the privacy notice in `/impressum`. The document
+only described the anonymous "Essential only" data.
+
+## 25b. **[CONTENT]** `/llm` and `/llms.txt`, the page for AI answer engines
+
+`pages/llm.js` is a plain fact sheet (rates, booking, rooms, credits, every
+FAQ) and `pages/llms.txt.js` serves the same content as Markdown at
+`/llms.txt`. The facts are hand-written at the top of `pages/llm.js`; films,
+records and FAQs are pulled from their own pages, so adding a record on
+`/work` adds it there too. **Change `UPDATED` in `pages/llm.js` whenever a
+fact changes.** Not in the nav or footer on purpose; it's in the sitemap.
 
 ## 26. **[POLISH]** No newsletter opt-in at checkout
 
@@ -276,8 +291,8 @@ Also now done: Instagram added to `SCHEMA.sameAs` (item 6); turned out "Berlin"
 already appears in visible body copy on both `/` (the Sessions intro) and
 `/contact` (the lede), and the footer already carries a visible "FAQ" link —
 those two copy items in the old version of this list were stale. `/faq` is
-now `robots="noindex, follow"` and out of the sitemap, since every answer on
-it is still invented (item 25) and shouldn't rank while it is.
+indexable and in the sitemap now that its answers are the client's own
+(item 25), with FAQPage structured data.
 
 Still needs something from the client or a decision:
 

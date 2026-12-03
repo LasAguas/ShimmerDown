@@ -13,7 +13,7 @@
      full width and the 1240px content width (so 1340px in a 1440px window,
      1580px in a 1920px one); 100% is full width, var(--page-max) the tightest. */
   --frame-max: calc(50% + var(--page-max) / 2);
-  --stage-bg: #faf0e6; /* stageBackground */
+  --stage-bg: #f0e7d7; /* stageBackground */
   --stage-ink: #191919; /* stageTextColor */
   --stage-dim: #5d5348;
   --stage-rule: rgba(25, 25, 25, 0.15);
@@ -104,10 +104,10 @@
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #faf0e6;
+  color: #f0e7d7;
 }
 .captionTitle {
-  color: rgba(250, 240, 230, 0.62);
+  color: rgba(240, 231, 215, 0.62);
 }
 
 /* ---- the list ---- */

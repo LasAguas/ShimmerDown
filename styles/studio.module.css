@@ -23,7 +23,7 @@
 /* ---- the opening panel: the room in numbers, and the showreel ---------- */
 .intro {
   background: var(--intro-bg);
-  color: #faf0e6;
+  color: #f0e7d7;
 }
 .introGrid {
   display: grid;
@@ -39,29 +39,17 @@
   padding: clamp(2.5rem, 5vw, 3.25rem) clamp(1.75rem, 4vw, 3rem)
     clamp(2.5rem, 5vw, 3.25rem) 0;
 }
-.introNum {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: rgba(250, 240, 230, 0.55);
-}
-.introHead {
-  margin: 10px 0 0;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(2.6rem, 8vw, 104px);
-  letter-spacing: -0.02em;
-  line-height: 0.92;
-  text-transform: uppercase;
+/* the page's numbered heading — the shared .numHead (components.css), the
+   same as every page's; only the numeral is lightened for the dark panel */
+.introHead :global(.num) {
+  color: rgba(240, 231, 215, 0.55);
 }
 .introLede {
   margin: 22px 0 0;
   max-width: 38ch;
   font-size: 17px;
   line-height: 1.6;
-  color: rgba(250, 240, 230, 0.85);
+  color: rgba(240, 231, 215, 0.85);
   text-wrap: pretty;
 }
 
@@ -84,7 +72,7 @@
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(250, 240, 230, 0.55);
+  color: rgba(240, 231, 215, 0.55);
 }
 .facts dd {
   margin: 0;
@@ -178,7 +166,7 @@
   position: relative;
   z-index: 1;
   color: var(--on-dark);
-  border: 1px solid rgba(247, 241, 231, 0.45);
+  border: 1px solid rgba(240, 231, 215, 0.45);
   padding: 0.85em 1.5em;
 }
 

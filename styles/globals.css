@@ -80,7 +80,7 @@
   --plum-6: #d99a9c;
   --plum-7: #e8b4bc;
 
-  --daylight-1: #faf0e6; /* daylight — studio: the bands and Room A's wall strip */
+  --daylight-1: #f0e7d7; /* daylight — studio: the bands and Room A's wall strip */
   --daylight-2: #f9e3cc;
   --daylight-3: #f8d7b3;
   --daylight-4: #f6ca99;
@@ -122,7 +122,7 @@
 
   /* ---- ground and ink. Warm cream paper, warm near-black type: a neutral
      grey against this cream reads as dirty, so every "grey" here is browned. */
-  --paper: #f7f1e7;
+  --paper: #f0e7d7;
   --paper-2: #efe6d8; /* panels, cards, the store's shelf column */
   --paper-3: #e6dbc9; /* pressed/active state, image placeholders */
   --ink: #1c1714;
@@ -131,11 +131,11 @@
   --rule-ink: rgba(28, 23, 20, 0.14);
   --rule-ink-strong: rgba(28, 23, 20, 0.28);
   /* the twin of --rule-ink, for a hairline on the footer's own dark ground */
-  --rule-on-dark: rgba(247, 241, 231, 0.14);
+  --rule-on-dark: rgba(240, 231, 215, 0.14);
 
   /* on a photo: cream type, and the scrim that keeps it legible */
-  --on-dark: #f7f1e7;
-  --on-dark-dim: rgba(247, 241, 231, 0.72);
+  --on-dark: #f0e7d7;
+  --on-dark-dim: rgba(240, 231, 215, 0.72);
 
   /* the footer's own ground — deep wine rather than the paper the rest of
      the chrome sits on, per the client's own mockup. A dedicated variable
@@ -565,11 +565,11 @@ h4 {
 /* On a photograph the pill needs a hairline of paper around it, or its light
    end dissolves into a bright patch of the picture — a ring, not a shadow. */
 .cta.onDark {
-  box-shadow: 0 0 0 1px rgba(247, 241, 231, 0.55);
+  box-shadow: 0 0 0 1px rgba(240, 231, 215, 0.55);
 }
 .cta.onDark:hover,
 .cta.onDark:focus-visible {
-  box-shadow: 0 0 0 1px rgba(247, 241, 231, 0.75);
+  box-shadow: 0 0 0 1px rgba(240, 231, 215, 0.75);
 }
 
 /* ---- the booking CTAs — a link, not a pill ------------------------------
@@ -618,7 +618,7 @@ h4 {
 /* on the hero photo: cream ink, cream hairline */
 .ctaLink.onDark {
   color: var(--on-dark);
-  border-bottom-color: rgba(247, 241, 231, 0.5);
+  border-bottom-color: rgba(240, 231, 215, 0.5);
 }
 
 /* =========================================================================
@@ -1324,7 +1324,7 @@ h4 {
   --t6: var(--peach-6);
   --t7: var(--peach-7);
   --footer-bg: #3a1f22; /* mockup: footerBackground */
-  --paper: #fdf6ea; /* mockup: pageBackground */
+  --paper: #f0e7d7; /* the site background (mockup had #fdf6ea) */
 }
 
 /* studio — daylight bands, amber rings */
@@ -1391,7 +1391,7 @@ h4 {
   --r6: var(--redsun-dusk-6);
   --r7: var(--redsun-dusk-7);
   --footer-bg: #241d1a;
-  --paper: #fdf6ea;
+  --paper: #f0e7d7;
 }
 
 /* The page ground, and the mockup's display face — inside <main> only. The

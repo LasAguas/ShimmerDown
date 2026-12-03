@@ -37,7 +37,7 @@ const META = {
 
 const INTRO = {
   heading: "The Studios",
-  lede: "A live room treated for microphones and lit for cameras, with the backline to match.",
+  lede: "A large bright live room filled with an illustrious collection of instruments, coupled with a tight treated mixing space.",
 };
 
 // The room in a line each, under the heading. Client's own wording.
@@ -189,8 +189,11 @@ export default function Studio() {
           <div className={`shell ${s.introGrid}`}>
             <div className={s.introText}>
               <div>
-                <span className={s.introNum}>01</span>
-                <h1 className={s.introHead}>{INTRO.heading}</h1>
+                {/* the page's number — Home is 01, then the menu in order */}
+                <div className={`numHead ${s.introHead}`}>
+                  <span className="num">02</span>
+                  <h1>{INTRO.heading}</h1>
+                </div>
                 <p className={s.introLede}>{INTRO.lede}</p>
               </div>
               <dl className={s.facts}>
@@ -236,7 +239,6 @@ export default function Studio() {
         <section className={`${s.room} ${s.roomA}`} aria-labelledby="studio-room-a">
           <div className="shell">
             <div className="numHead">
-              <span className="num">02</span>
               <h2 id="studio-room-a">Room A</h2>
             </div>
             <Gallery shots={GALLERY} onOpen={setOpen} mosaic />
@@ -248,7 +250,6 @@ export default function Studio() {
         <section className={`${s.room} ${s.roomB}`} aria-labelledby="studio-room-b">
           <div className="shell">
             <div className={`numHead ${s.headEnd}`}>
-              <span className="num">03</span>
               <h2 id="studio-room-b">Room B</h2>
             </div>
             <Gallery shots={ROOM_B} onOpen={setOpenB} mixed />
@@ -275,7 +276,7 @@ export default function Studio() {
 
             <div className={s.visit}>
               <h2 className={s.visitHead}>
-                <Link href="/contact">
+                <Link href="/vibe">
                   {CTA.heading}
                   <span className="arrow" aria-hidden="true">
                     →

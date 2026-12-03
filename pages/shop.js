@@ -29,6 +29,8 @@ const META = {
 };
 
 const INTRO = {
+  // the page's number — Home is 01, then the menu in order
+  num: "06",
   heading: "Record Store",
 };
 
@@ -65,7 +67,7 @@ function productSchema(p, availability) {
     availability:
       shipsOn && inStock ? "https://schema.org/PreOrder" : stockUrl(inStock),
     ...(shipsOn && inStock ? { availabilityStarts: shipsOn } : {}),
-    url: `${SITE_ORIGIN}/store`,
+    url: `${SITE_ORIGIN}/shop`,
   });
 
   // One variant isn't a choice, so it's a plain offer, not a named one.
@@ -101,7 +103,7 @@ export default function Store({ catalogue }) {
   return (
     <Layout
       {...META}
-      path="/store"
+      path="/shop"
       field="none"
       theme="shop"
       flushFooter
@@ -111,7 +113,10 @@ export default function Store({ catalogue }) {
         <SunRings className={s.rings} ramp={RINGS} bg="var(--paper)" />
 
         <div className={`shell ${s.content}`}>
-          <h1 className={s.title}>{INTRO.heading}</h1>
+          <div className={`numHead ${s.head}`}>
+            <span className="num">{INTRO.num}</span>
+            <h1>{INTRO.heading}</h1>
+          </div>
 
           <Storefront initial={catalogue} />
         </div>

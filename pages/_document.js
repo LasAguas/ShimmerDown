@@ -31,7 +31,7 @@ export default function Document() {
         />
         {/* Fonts (Jost + Source Serif 4) are self-hosted via next/font — see
             pages/_app.js. Nothing here talks to Google any more. */}
-        <meta name="theme-color" content="#f7f1e7" />
+        <meta name="theme-color" content="#f0e7d7" />
       </Head>
       <body>
         <Main />

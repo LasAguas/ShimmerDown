@@ -84,7 +84,7 @@ const SESSIONS = {
   // Plain words on the page for people (and crawlers) landing here: what the
   // studio is and where. The hero above is a video with only the name on it.
   intro:
-    "Shimmer Down Studios is a recording and mixing studio in Berlin, with a bright live room, a dry treated mix room and filmed live sessions. Book it for tracking, mixing or a session on camera.",
+    "Shimmer Down Studios is a recording studio and audio visual production space in Berlin. We make records and we provide a flexible aesthetic space for sessions on camera.",
   films: [
     {
       url: "https://www.youtube.com/watch?v=rWM3Y1eG_WI",
@@ -114,7 +114,7 @@ const SESSIONS = {
 const RECORDS = {
   heading: "Record Store",
   cta: "All shop items",
-  href: "/store",
+  href: "/shop",
 };
 
 // The shelf is baked into the page (and refreshed every minute) so the
@@ -138,7 +138,7 @@ export default function Home({ records }) {
   return (
     <Layout {...META} path="/" field="home" overHero jsonLd={SCHEMA}>
       <Hero title={HERO.title} slides={HERO.slides}>
-        <Link href="/contact" className="ctaLink onDark">
+        <Link href="/vibe" className="ctaLink onDark">
           Book a session
           <span className="arrow" aria-hidden="true">
             →

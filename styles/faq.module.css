@@ -10,7 +10,53 @@
 
 .lede {
   max-width: 52ch;
-  margin-bottom: clamp(2rem, 5vw, 3rem);
+  margin-bottom: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+/* links inside the copy (the lede's email, the answers' "Work page" etc.):
+   underlined in a faint rule that warms to ember on hover */
+.lede a,
+.answerInner a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-ink-strong);
+  text-underline-offset: 0.14em;
+  transition: color 260ms var(--ease-out), text-decoration-color 260ms var(--ease-out);
+}
+.lede a:hover,
+.lede a:focus-visible,
+.answerInner a:hover,
+.answerInner a:focus-visible {
+  color: var(--ember);
+  text-decoration-color: currentColor;
+}
+
+/* the row of section names under the lede, each jumping to its group */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  max-width: 68ch;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+.jump a {
+  transition: color 260ms var(--ease-out);
+}
+.jump a:hover,
+.jump a:focus-visible {
+  color: var(--ember);
+}
+
+/* one group of questions; the fixed nav is cleared when a jump link lands */
+.section {
+  scroll-margin-top: calc(var(--nav-block) + 1.5rem);
+}
+.section + .section {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+.sectionHead {
+  color: var(--ember);
+  margin-bottom: 0.9rem;
 }
 
 .list {
@@ -96,8 +142,13 @@
 }
 .answerInner p {
   max-width: 58ch;
-  padding: 0 0 1.5rem;
   color: var(--ink-dim);
+}
+.answerInner p + p {
+  margin-top: 0.8rem;
+}
+.answerInner p:last-child {
+  padding-bottom: 1.5rem;
 }
 
 .more {
