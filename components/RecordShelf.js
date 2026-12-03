@@ -75,7 +75,11 @@ export default function RecordShelf({
                     style={{ objectFit: "cover" }}
                   />
                 ) : null}
-                {preorderState(p).all && <span className="shopFlag label">Pre-order</span>}
+                {p.coming_soon ? (
+                  <span className="shopFlag label">Coming soon</span>
+                ) : (
+                  preorderState(p).all && <span className="shopFlag label">Pre-order</span>
+                )}
               </Link>
               <div className="thumbStrip" aria-hidden="true" />
               <div className="recordMeta">

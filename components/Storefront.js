@@ -241,6 +241,12 @@ export default function Storefront({ initial = null }) {
     // button would add right now (so the button can say "Pre-order").
     const pre = preorderState(p, variant);
     const preButton = pre.active || pre.all;
+    // Coming soon: on show (photos, words, price) but not for sale yet, and
+    // no date to give. It's one flag for the whole product, unlike pre-order,
+    // so the card drops the option buttons, the pre-order line and the stock
+    // line, none of which can lead anywhere. The dashboard refuses it at
+    // checkout too, so this is only about not offering what can't be bought.
+    const soon = !!p.coming_soon;
     return (
       <li key={p.id} className="shopCard">
         <div className="shopArt">
@@ -253,14 +259,18 @@ export default function Storefront({ initial = null }) {
               style={{ objectFit: "cover" }}
             />
           ) : null}
-          {pre.all && <span className="shopFlag label">Pre-order</span>}
+          {soon ? (
+            <span className="shopFlag label">Coming soon</span>
+          ) : (
+            pre.all && <span className="shopFlag label">Pre-order</span>
+          )}
         </div>
         <div className="thumbStrip" aria-hidden="true" />
 
         <h3 className="shopName">{p.name}</h3>
         {p.description && <p className="shopDesc">{p.description}</p>}
         <p className="shopPrice label">{priceLabel(p)}</p>
-        {pre.date ? (
+        {soon ? null : pre.date ? (
           <p className="shopPre label">{preorderLabel(pre.date)}</p>
         ) : (
           // options with different dates (or only some of them) — the date
@@ -268,7 +278,7 @@ export default function Storefront({ initial = null }) {
           pre.some && <p className="shopPre label">Some options are pre-order</p>
         )}
 
-        {p.has_variants && (
+        {p.has_variants && !soon && (
           <div className="shopVariants">
             {p.variants?.map((v) => {
               const vLeft = stockLeft(p.id, v.name);
@@ -290,10 +300,17 @@ export default function Storefront({ initial = null }) {
           </div>
         )}
 
-        <button type="button" className="cta shopAdd" disabled={soldOut} onClick={() => add(p)}>
-          {soldOut ? "Sold out" : preButton ? "Pre-order" : "Add to basket"}
+        <button
+          type="button"
+          className="cta shopAdd"
+          disabled={soon || soldOut}
+          onClick={() => add(p)}
+        >
+          {soon ? "Coming soon" : soldOut ? "Sold out" : preButton ? "Pre-order" : "Add to basket"}
         </button>
-        {left != null && left > 0 && left <= 3 && <p className="shopLow label">Only {left} left</p>}
+        {!soon && left != null && left > 0 && left <= 3 && (
+          <p className="shopLow label">Only {left} left</p>
+        )}
       </li>
     );
   };

@@ -843,21 +843,30 @@
   gap: 0.4rem;
   margin-top: 0.75rem;
 }
+/* The options: square hairline boxes, not pills, in the same flat vocabulary
+   as the art's flag (.shopFlag) and the basket card. The picked one fills in
+   ink and carries the red-sun bands along its foot, the strip that runs
+   under every sleeve, drawn as a second background layer so it sits inside
+   the box. On the dark panel --ink is cream, so it fills cream there. */
 .shopVariant {
   font-family: var(--font-display);
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 0.55em 0.95em;
-  border-radius: 999px;
+  padding: 0.6em 0.95em 0.65em;
+  border-radius: 0;
   border: 1px solid var(--rule-ink-strong);
   background: transparent;
   cursor: pointer;
   transition: background 240ms var(--ease-out), color 240ms var(--ease-out),
     border-color 240ms var(--ease-out);
 }
+.shopVariant:hover:enabled,
+.shopVariant:focus-visible {
+  border-color: var(--ink);
+}
 .shopVariant.on {
-  background: var(--ink);
+  background: var(--redsun-bands-h) bottom / 100% 3px no-repeat, var(--ink);
   border-color: var(--ink);
   color: var(--paper);
 }
@@ -900,20 +909,27 @@
   color: var(--ember);
 }
 
-/* ---- pre-orders ----
-   A corner flag on the art (the shop cards and the home shelf's records),
-   the release date under the price, and the same date on the basket line and
-   the receipt. The flag's colours are fixed rather than var(--ink)/--paper:
-   the dark category panels swap those two to cream, which would turn it
-   cream-on-cream. */
+/* ---- pre-orders and coming soon ----
+   A flag on the art (the shop cards and the home shelf's records) saying
+   "Pre-order" or "Coming soon", then for pre-orders the release date under
+   the price, and the same date on the basket line and the receipt.
+   The flag is the basket card's fixture in miniature: a square paper tab under
+   a thin hard-banded red-sun strip, tucked flush into the sleeve's top-left
+   corner like a sticker on the shrink-wrap. Its colours are fixed rather than
+   var(--ink)/--paper, because the dark category panels swap those two to cream,
+   which would turn it cream-on-cream. The face is set here too, because on the
+   home page .label still falls back to Jost. */
 .shopFlag {
   position: absolute;
-  top: 0.6rem;
-  left: 0.6rem;
-  padding: 0.5em 0.85em;
-  border-radius: 999px;
-  background: #1c1714;
-  color: #f0e7d7;
+  top: 0;
+  left: 0;
+  padding: 0.65em 0.9em 0.6em;
+  border-top: 4px solid transparent;
+  border-image: var(--redsun-bands-h) 1;
+  background: #f0e7d7;
+  color: #1c1714;
+  font-family: var(--font-helvetica);
+  font-weight: 700;
   font-size: 10px;
   pointer-events: none;
 }

@@ -58,17 +58,22 @@ const stockUrl = (inStock) =>
 function productSchema(p, availability) {
   const a = availability?.[p.id];
   // A pre-order that's still available is PreOrder, with the date it starts
-  // shipping; sold out stays sold out.
-  const offer = (price_cents, inStock, name, shipsOn) => ({
-    "@type": "Offer",
-    ...(name ? { name } : {}),
-    price: eur(price_cents),
-    priceCurrency: "EUR",
-    availability:
-      shipsOn && inStock ? "https://schema.org/PreOrder" : stockUrl(inStock),
-    ...(shipsOn && inStock ? { availabilityStarts: shipsOn } : {}),
-    url: `${SITE_ORIGIN}/shop`,
-  });
+  // shipping; sold out stays sold out. Coming soon can't be bought yet and has
+  // no date to give, so every offer on it is OutOfStock until the dashboard
+  // flips it.
+  const offer = (price_cents, hasStock, name, shipsOn) => {
+    const inStock = hasStock && !p.coming_soon;
+    return {
+      "@type": "Offer",
+      ...(name ? { name } : {}),
+      price: eur(price_cents),
+      priceCurrency: "EUR",
+      availability:
+        shipsOn && inStock ? "https://schema.org/PreOrder" : stockUrl(inStock),
+      ...(shipsOn && inStock ? { availabilityStarts: shipsOn } : {}),
+      url: `${SITE_ORIGIN}/shop`,
+    };
+  };
 
   // One variant isn't a choice, so it's a plain offer, not a named one.
   const offers = p.has_variants && p.variants?.length > 1
